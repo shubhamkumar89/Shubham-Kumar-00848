@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculator | Shubham Kumar</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><a href="index.html">SK / Web Lab</a><small>WEB DEVELOPMENT LAB</small></header>
+<main>
+<small>SET B &nbsp; / &nbsp; UNIT 04</small>
+<h1>Calculator</h1>
+<div class="panel">
+<div class="pair">
+<label>First number<input id="a" type="number" step="any" required></label>
+<label>Second number<input id="b" type="number" step="any" required></label>
+</div>
+<button id="add">+ Add</button> <button id="subtract">− Subtract</button>
+<button id="multiply">× Multiply</button> <button id="divide">÷ Divide</button>
+<output id="result">Result will appear here</output>
+</div>
+<script>
+function add(a,b) { return a+b; }
+function subtract(a,b) { return a-b; }
+function multiply(a,b) { return a*b; }
+function divide(a,b) {
+  if (b === 0) return 'Cannot divide by zero.';
+  return a/b;
+}
+const first = document.getElementById('a');
+const second = document.getElementById('b');
+const result = document.getElementById('result');
+for (const operation of [add,subtract,multiply,divide]) {
+  document.getElementById(operation.name).addEventListener('click', () => {
+    if (!first.reportValidity() || !second.reportValidity()) {
+      result.textContent = 'Enter both numbers.';
+      return;
+    }
+    const value = operation(first.valueAsNumber,second.valueAsNumber);
+    result.textContent = typeof value === 'string' ? value :
+      Number.isFinite(value) ? 'Result = ' + value : 'Number out of range.';
+  });
+}
+</script>
+</main>
+<footer><img width="64" height="76" src="images/shubham.png" alt="Portrait of Shubham Kumar">
+<div><strong>Shubham Kumar</strong><br>Cricket, photography &amp; coding</div>
+<div><a href="mailto:shubham.kumar10@rungta.org">shubham.kumar10@rungta.org</a><br><a href="https://github.com/shubhamkumar89">GitHub ↗</a></div></footer>
+</body></html>
